@@ -12,6 +12,9 @@ cd "$ROOT"
 echo "==> data: web/opera.json"
 uv run src/make_web_data.py -o web/opera.json
 
+echo "==> text list: web/index.html"
+uv run src/make_list.py
+
 echo "==> share-sheet previews: web/{index,scatter}-preview.png"
 uv run src/og_preview.py
 

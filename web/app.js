@@ -7,7 +7,7 @@
 // pill element + styles, so the HTML/CSS files don't need to know about it.
 
 const VER_PREFIX = "haydn-v";   // must match sw.js's V stem — and V's numeric tail is load-bearing
-const APP_V = "haydn-v18";      // THIS bundle's version — the code the page is actually executing.
+const APP_V = "haydn-v19";      // THIS bundle's version — the code the page is actually executing.
                                 // Must EQUAL sw.js's V; ../src/sw-lint.py check 6 fails the commit
                                 // on drift. checkVer() compares against this rather than a cache
                                 // key: a key says what is STORED, not what is RUNNING.

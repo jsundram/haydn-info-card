@@ -78,6 +78,8 @@ per-quartet QR codes that the Boccherini card has.
 - `app.js` — boot script loaded by both pages: registers the service worker and
   shows a one-tap "update available" pill when the deployed `V` is ahead of the
   installed copy.
+- `../src/make_list.py` — writes the plain-text quartet list in `index.html` from
+  `opera.json`, so crawlers that don't run JavaScript see all 68. CI fails if it's stale.
 - `make-icons.sh` — rasterize the icon SVGs → the PNGs (needs `rsvg-convert`).
 - `build.sh` — regenerate data + share-sheet previews + screenshots.
 - `shot.sh` — quick screenshot, no Python; env flags for the phone layout, dark
