@@ -1,7 +1,7 @@
 {
   "name": "Periodic Table of Haydn String Quartets",
   "short_name": "Haydn Quartets",
-  "description": "An interactive periodic table of Joseph Haydn's 68 string quartets — key, Hoboken number, nickname, Peters volume, and playable Spotify movement bars, by opus.",
+  "description": "An interactive periodic table of Joseph Haydn's 67.5 string quartets — key, Hoboken number, nickname, Peters volume, and playable Spotify movement bars, by opus.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
