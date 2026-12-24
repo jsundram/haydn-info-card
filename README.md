@@ -3,7 +3,7 @@
 Find out more about this card [here](https://haydnenthusiasts.org/haydn_card.html)
 
 **Interactive web version:** **<https://jsundram.github.io/haydn-info-card/>** — a
-periodic-table-style card of all 68 quartets (playable movements, dark mode,
+periodic-table-style card of all 67.5 quartets (playable movements, dark mode,
 print/mobile layouts). Source and build notes in [`web/`](web/).
 
 Traffic to the web version is tracked with [GoatCounter](https://www.goatcounter.com/);

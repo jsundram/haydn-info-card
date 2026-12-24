@@ -2,7 +2,7 @@
 
 **Live: <https://jsundram.github.io/haydn-info-card/>**
 
-An interactive periodic-table-of-quartets web card for Haydn's 68 string
+An interactive periodic-table-of-quartets web card for Haydn's 67.5 string
 quartets, modeled on the
 [Periodic Table of Boccherini String Quartets](https://github.com/jsundram/quartets.boccherini.org).
 
@@ -43,7 +43,7 @@ layout, which always renders the full table.
 
 Live and feature-complete relative to the printed card. Everything from the
 print card is represented (per-opus colors, Peters volume, key position, the
-revised-count footnote, the 67.5★→68 framing), plus web-only additions: Hoboken
+revised-count footnote, the 67.5* count), plus web-only additions: Hoboken
 numbers, edge accidentals, measure-scaled **playable** movement bars, dark mode.
 
 Not carried over (the Haydn source data lacks the URLs): IMSLP score links and
@@ -64,7 +64,7 @@ per-quartet QR codes that the Boccherini card has.
   palette-compresses them (256 colors, no dither) to stay well under WhatsApp's
   ~300 KB preview cutoff and **fails the build** if one exceeds 250 KB.
 - `favicon.svg`, `favicon-32.png`, `favicon-16.png`, `apple-touch-icon.png` —
-  site icons (a periodic-table "Hn / 68" tile). Modern browsers use the SVG; the
+  site icons (a periodic-table "Hn / 67.5" tile). Modern browsers use the SVG; the
   PNGs are fallbacks and the home-screen icon. Referenced from each page's
   `<head>`.
 - `icon-maskable.svg`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` —
@@ -79,7 +79,7 @@ per-quartet QR codes that the Boccherini card has.
   shows a one-tap "update available" pill when the deployed `V` is ahead of the
   installed copy.
 - `../src/make_list.py` — writes the plain-text quartet list in `index.html` from
-  `opera.json`, so crawlers that don't run JavaScript see all 68. CI fails if it's stale.
+  `opera.json`, so crawlers that don't run JavaScript see them all. CI fails if it's stale.
 - `make-icons.sh` — rasterize the icon SVGs → the PNGs (needs `rsvg-convert`).
 - `build.sh` — regenerate data + share-sheet previews + screenshots.
 - `shot.sh` — quick screenshot, no Python; env flags for the phone layout, dark
