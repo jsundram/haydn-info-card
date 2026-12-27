@@ -1,12 +1,16 @@
 #!/bin/bash
 
 OUTDIR="./output"
+# THEME=dark ./make_card.sh makes the front dark (the back stays white graph paper).
+THEME="${THEME:-light}"
+SUFFIX=""
+[ "$THEME" != "light" ] && SUFFIX=" - $THEME"
 
 # 1. Generate the explainer graphic.
-uv run src/annotation.py -o ${OUTDIR}/annotation.pdf
+uv run src/annotation.py -t "$THEME" -o ${OUTDIR}/annotation.pdf
 
 # 2. Create the table (front of card) and overlay the explainer.
-uv run src/quartet-info-table.py -o ${OUTDIR}/front.pdf -a ${OUTDIR}/annotation.pdf -c ./colors/sashamaps.json -d ./data
+uv run src/quartet-info-table.py -t "$THEME" -o ${OUTDIR}/front.pdf -a ${OUTDIR}/annotation.pdf -c ./colors/sashamaps.json -d ./data
 # Create a version of the front suitable for inclusion on haydnenthusiasts.org (requires imagemagick)
 #magick -density 192 -depth 8 -quality 100 ${OUTDIR}/front.pdf -alpha remove ${OUTDIR}/haydn-info-card-front.png
 
@@ -26,7 +30,7 @@ uv run src/graph_paper.py -t ${OUTDIR}/timeline_vertical.pdf -c ./colors/sashama
 uv run src/merge.py -f ${OUTDIR}/front.pdf -b ${OUTDIR}/back.pdf -o ${OUTDIR}/merged.pdf
 
 # 6. Rename the output from merged.pdf to "Haydn Info Card - Sundram - YYYY-MM-DD.pdf" 
-mv ${OUTDIR}/merged.pdf ${OUTDIR}/Haydn\ Info\ Card\ -\ Sundram\ -\ $(date +%Y-%m-%d).pdf
+mv ${OUTDIR}/merged.pdf "${OUTDIR}/Haydn Info Card - Sundram - $(date +%Y-%m-%d)${SUFFIX}.pdf"
 
 # 7. Cleanup
 rm ${OUTDIR}/annotation.pdf
