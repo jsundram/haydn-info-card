@@ -3,8 +3,8 @@
 OUTDIR="./output"
 # THEME=dark ./make_card.sh makes the front dark (the back stays white graph paper).
 THEME="${THEME:-light}"
-SUFFIX=""
-[ "$THEME" != "light" ] && SUFFIX=" - $THEME"
+VARIANT=""  # "Haydn Info Card - Dark - ..." for the dark theme
+[ "$THEME" != "light" ] && VARIANT=" - $(tr '[:lower:]' '[:upper:]' <<< "${THEME:0:1}")${THEME:1}"
 
 # 1. Generate the explainer graphic.
 uv run src/annotation.py -t "$THEME" -o ${OUTDIR}/annotation.pdf
@@ -30,7 +30,7 @@ uv run src/graph_paper.py -t ${OUTDIR}/timeline_vertical.pdf -c ./colors/sashama
 uv run src/merge.py -f ${OUTDIR}/front.pdf -b ${OUTDIR}/back.pdf -o ${OUTDIR}/merged.pdf
 
 # 6. Rename the output from merged.pdf to "Haydn Info Card - Sundram - YYYY-MM-DD.pdf" 
-mv ${OUTDIR}/merged.pdf "${OUTDIR}/Haydn Info Card - Sundram - $(date +%Y-%m-%d)${SUFFIX}.pdf"
+mv ${OUTDIR}/merged.pdf "${OUTDIR}/Haydn Info Card${VARIANT} - Sundram - $(date +%Y-%m-%d).pdf"
 
 # 7. Cleanup
 rm ${OUTDIR}/annotation.pdf

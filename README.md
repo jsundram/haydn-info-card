@@ -20,7 +20,7 @@ the dashboard is at
 
 
 For a dark front (charcoal background, light text; the back stays white graph
-paper), run `THEME=dark ./make_card.sh`. It writes `... - YYYY-MM-DD - dark.pdf`.
+paper), run `THEME=dark ./make_card.sh`. It writes `output/Haydn Info Card - Dark - Sundram - YYYY-MM-DD.pdf`.
 
 ## To make a marathon poster
 
